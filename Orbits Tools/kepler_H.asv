@@ -1,0 +1,23 @@
+function F = kepler_H(M, e, Fk, tol)
+
+delta_Mk = e*sinh(F) - Fk - M;
+
+ratio = 1;
+
+while abs(ratio) > tol
+    ratio = (e*sinh(F) - F - M)/(e*cosh(F) - 1);
+    F = F - ratio;
+end
+
+delta_Mk = Ek - e*sin(Ek) - M;
+
+while (abs(delta_Mk) > tol)
+    delta_Ek = -delta_Mk/(1 - e*cos(Ek));
+    
+    Ek = Ek + delta_Ek;
+    
+    delta_Mk = Ek - e*sin(Ek) - M;
+    
+end
+
+E = Ek;

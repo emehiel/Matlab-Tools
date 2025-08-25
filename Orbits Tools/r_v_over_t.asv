@@ -1,0 +1,35 @@
+function [r_v v_v] = r_v_over_t(r0_v, v0_v, tspan, mu)
+
+coes = rv2coe(r0_v, v0_v, mu);
+
+% coe = [h e RA incl w TA a];
+a = coes(7);
+theta = coes(6);
+e = coes(2);
+
+r_v = zeros(3,length(tspan));
+v_v = r_v;
+
+r_v(:,1) = r0_v;
+v_v(:,1) = v0_v;
+
+if (e > 1)
+    E = mod(2*atan(sqrt((e-1)/(1+e))*tan(theta/2)), 2*pi);
+    n = sqrt(mu/(-a)^3)
+    t0 = e*
+else
+    E = mod(2*atan(sqrt((1-e)/(1+e))*tan(theta/2)), 2*pi);
+n = sqrt(mu/a^3);
+t0 = (E-e*sin(E))/n;
+end
+
+for i = 2:length(tspan)
+    t = t0 + (tspan(i)-tspan(1));
+    M = n*t;
+    E = kepler_E(M, e, E, 1e-8);
+    theta = mod(2*atan(sqrt((1+e)/(1-e))*tan(E/2)), 2*pi);
+
+    coes(6) = theta;
+
+    [r_v(:,i) v_v(:,i)] = coe2rv(coes, mu);
+end
